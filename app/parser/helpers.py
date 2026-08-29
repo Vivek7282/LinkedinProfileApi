@@ -136,3 +136,4 @@ def clean_proficiency_string(raw: Optional[str]) -> Optional[str]:
         "ELEMENTARY": "Elementary proficiency",
     }
     return mapping.get(raw, raw.replace("_", " ").title())
+

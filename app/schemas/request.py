@@ -79,3 +79,4 @@ def extract_vanity_name(url_or_slug: str) -> str:
         raise ValueError(f"Could not extract a valid LinkedIn profile username from '{url_or_slug}'")
 
     return slug
+

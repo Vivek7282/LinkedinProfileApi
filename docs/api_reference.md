@@ -292,3 +292,4 @@ curl -X POST "http://localhost:8000/api/v1/profile" \
   "timestamp": "2026-08-29T07:30:00.000000+00:00"
 }
 ```
+

@@ -101,3 +101,4 @@ The parser calculates the maximum pixel area (`width * height`) to dynamically c
 2. **Exponential Backoff**: Automatic retry with exponential delay when encountering network jitters or HTTP 429 status codes.
 3. **Proxy Support**: Native HTTP / SOCKS5 proxy support allows seamless integration with residential proxy networks for high-volume enterprise throughput.
 4. **Secret Isolation**: All credentials remain strictly within `.env` and environment variables, completely separated from application logic and version control.
+

@@ -73,3 +73,4 @@ class InvalidURLError(LinkedInClientError):
             status_code=400,
             error_code="INVALID_URL",
         )
+

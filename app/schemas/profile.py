@@ -194,3 +194,4 @@ class ProfileData(BaseModel):
     publications: List[Publication] = Field(
         default_factory=list, description="Publications"
     )
+

@@ -140,3 +140,4 @@ def test_bearer_token_protection(client_fixture):
             headers={"Authorization": "Bearer wrong-token"},
         )
         assert res_bad_auth.status_code == 401
+

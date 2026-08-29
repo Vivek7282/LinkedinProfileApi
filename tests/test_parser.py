@@ -168,3 +168,4 @@ def test_clean_proficiency_string():
     assert clean_proficiency_string("PROFESSIONAL_WORKING") == "Professional working proficiency"
     assert clean_proficiency_string("custom_level") == "Custom Level"
     assert clean_proficiency_string(None) is None
+

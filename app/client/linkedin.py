@@ -201,3 +201,4 @@ class LinkedInClient:
         except Exception as e:
             logger.debug(f"Dash fallback failed for {vanity_name}: {str(e)}")
         return None
+

@@ -123,3 +123,4 @@ Caddy will automatically generate and renew SSL certificates for `api.yourdomain
 - [ ] Set `API_BEARER_TOKEN` to protect against unauthorized public abuse.
 - [ ] Restrict `CORS_ORIGINS` to trusted frontend domains if embedding in web applications.
 - [ ] If querying high volumes of profiles, configure `PROXY_URL` with rotating residential proxies to distribute IP load.
+

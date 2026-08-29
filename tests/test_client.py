@@ -109,3 +109,4 @@ async def test_client_handles_challenge_error():
         mock_get.return_value = mock_resp
         with pytest.raises(LinkedInChallengeError):
             await client.get_profile("some-user")
+

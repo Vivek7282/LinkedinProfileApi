@@ -32,3 +32,4 @@ async def verify_api_token(
             detail="Unauthorized: Invalid or missing API authentication token.",
             headers={"WWW-Authenticate": "Bearer"},
         )
+

@@ -99,3 +99,4 @@ async def get_profile_by_body(
         message=f"Successfully extracted profile for '{profile_data.vanity_name}'.",
         data=profile_data,
     )
+
