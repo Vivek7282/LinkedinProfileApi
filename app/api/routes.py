@@ -1,5 +1,6 @@
 """FastAPI route endpoints for LinkedIn Profile extraction."""
 
+from typing import Optional
 from fastapi import APIRouter, Depends, Query, status
 from app.api.deps import get_linkedin_client
 from app.client.linkedin import LinkedInClient
@@ -19,7 +20,7 @@ router = APIRouter()
     "/health",
     response_model=HealthResponse,
     summary="API Health & Session Status",
-    description="Check the operational status of the service and whether backend LinkedIn credentials are configured.",
+    description="Check the operational status of the service and whether default backend LinkedIn credentials are configured.",
     tags=["System"],
 )
 async def health_check(
@@ -38,7 +39,10 @@ async def health_check(
     "/profile",
     response_model=ProfileResponse,
     summary="Get LinkedIn Profile Data (GET)",
-    description="Retrieve structured LinkedIn profile information by passing a profile URL or vanity username as a query parameter.",
+    description=(
+        "Retrieve structured LinkedIn profile information by passing a profile URL or vanity username. "
+        "Optionally supply your own session cookies via `X-LinkedIn-Li-At` and `X-LinkedIn-JSessionId` headers."
+    ),
     dependencies=[Depends(verify_api_token)],
     responses={
         200: {"model": ProfileResponse, "description": "Profile successfully retrieved and parsed."},
@@ -74,7 +78,10 @@ async def get_profile_by_query(
     "/profile",
     response_model=ProfileResponse,
     summary="Get LinkedIn Profile Data (POST)",
-    description="Retrieve structured LinkedIn profile information by passing a JSON body containing the LinkedIn profile URL.",
+    description=(
+        "Retrieve structured LinkedIn profile information by passing a JSON body. "
+        "Supports optional per-request LinkedIn session credentials ('li_at' and 'jsessionid') inside the payload."
+    ),
     dependencies=[Depends(verify_api_token)],
     responses={
         200: {"model": ProfileResponse, "description": "Profile successfully retrieved and parsed."},
@@ -92,11 +99,17 @@ async def get_profile_by_body(
     client: LinkedInClient = Depends(get_linkedin_client),
 ) -> ProfileResponse:
     """Fetch LinkedIn profile via POST JSON payload."""
-    profile_data = await client.get_profile(request.url)
+    active_client = client
+    if request.li_at and request.li_at.strip():
+        active_client = LinkedInClient(
+            li_at=request.li_at.strip(),
+            jsessionid=request.jsessionid.strip() if request.jsessionid else None,
+        )
+
+    profile_data = await active_client.get_profile(request.url)
     return ProfileResponse(
         success=True,
         status_code=status.HTTP_200_OK,
         message=f"Successfully extracted profile for '{profile_data.vanity_name}'.",
         data=profile_data,
     )
-

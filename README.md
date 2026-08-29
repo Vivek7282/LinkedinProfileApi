@@ -295,12 +295,15 @@ docker run -d -p 8000:8000 --env-file .env --name linkedin-api linkedin-profile-
 
 ## 📡 API Usage Examples
 
-### 1. GET Request
+### Mode 1: Using Hosted Backend Credentials (Zero Client Setup)
+When the API is hosted publicly, requests use the server's configured backend session. Callers only need to pass the profile URL:
+
+#### 1. GET Request
 ```bash
 curl -X GET "http://localhost:8000/api/v1/profile?url=https://www.linkedin.com/in/williamhgates"
 ```
 
-### 2. POST Request
+#### 2. POST Request
 ```bash
 curl -X POST "http://localhost:8000/api/v1/profile" \
   -H "Content-Type: application/json" \
@@ -309,10 +312,36 @@ curl -X POST "http://localhost:8000/api/v1/profile" \
   }'
 ```
 
-### 3. Using with Python (`requests` / `httpx`)
+---
+
+### Mode 2: Bring Your Own Credentials (BYOC)
+Users can supply their own LinkedIn session cookies on a per-request basis to avoid shared rate limits:
+
+#### 1. Via Request Headers (GET or POST)
+```bash
+curl -X GET "http://localhost:8000/api/v1/profile?url=https://www.linkedin.com/in/williamhgates" \
+  -H "X-LinkedIn-Li-At: AQED..." \
+  -H "X-LinkedIn-JSessionId: ajax:1234567890123456789"
+```
+
+#### 2. Via JSON Payload (POST)
+```bash
+curl -X POST "http://localhost:8000/api/v1/profile" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://www.linkedin.com/in/williamhgates",
+    "li_at": "AQED...",
+    "jsessionid": "ajax:1234567890123456789"
+  }'
+```
+
+---
+
+### 3. Python Client Example (`httpx`)
 ```python
 import httpx
 
+# Query public API using server's backend session
 response = httpx.get(
     "http://localhost:8000/api/v1/profile",
     params={"url": "https://www.linkedin.com/in/williamhgates"}

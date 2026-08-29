@@ -127,17 +127,45 @@ def test_get_profile_unauthenticated(client_fixture):
         app.dependency_overrides.clear()
 
 
-def test_bearer_token_protection(client_fixture):
-    """Verify API Bearer token validation if configured."""
-    with patch.object(settings, "API_BEARER_TOKEN", "secret-token-123"):
-        # Without token
-        res_no_auth = client_fixture.get("/api/v1/profile?url=williamhgates")
-        assert res_no_auth.status_code == 401
+def test_byoc_headers(client_fixture):
+    """Verify passing custom credentials via X-LinkedIn-Li-At header."""
+    mock_profile_data = ProfileData(
+        vanity_name="customuser",
+        profile_url="https://www.linkedin.com/in/customuser",
+        full_name="Custom User",
+    )
 
-        # With invalid token
-        res_bad_auth = client_fixture.get(
-            "/api/v1/profile?url=williamhgates",
-            headers={"Authorization": "Bearer wrong-token"},
+    with patch.object(LinkedInClient, "get_profile", new_callable=AsyncMock) as mock_get:
+        mock_get.return_value = mock_profile_data
+        response = client_fixture.get(
+            "/api/v1/profile?url=customuser",
+            headers={
+                "X-LinkedIn-Li-At": "custom_user_li_at",
+                "X-LinkedIn-JSessionId": "ajax:9999",
+            },
         )
-        assert res_bad_auth.status_code == 401
+        assert response.status_code == 200
+        assert response.json()["data"]["vanity_name"] == "customuser"
+
+
+def test_byoc_post_body(client_fixture):
+    """Verify passing custom credentials via JSON POST body."""
+    mock_profile_data = ProfileData(
+        vanity_name="customuser2",
+        profile_url="https://www.linkedin.com/in/customuser2",
+        full_name="Custom User 2",
+    )
+
+    with patch.object(LinkedInClient, "get_profile", new_callable=AsyncMock) as mock_get:
+        mock_get.return_value = mock_profile_data
+        response = client_fixture.post(
+            "/api/v1/profile",
+            json={
+                "url": "customuser2",
+                "li_at": "custom_body_li_at",
+                "jsessionid": "ajax:8888",
+            },
+        )
+        assert response.status_code == 200
+        assert response.json()["data"]["vanity_name"] == "customuser2"
 

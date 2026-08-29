@@ -1,6 +1,7 @@
 """Request validation models."""
 
 import re
+from typing import Optional
 from urllib.parse import urlparse
 from pydantic import BaseModel, Field, field_validator
 
@@ -12,6 +13,14 @@ class ProfileRequest(BaseModel):
         ...,
         description="LinkedIn profile URL (e.g. 'https://www.linkedin.com/in/williamhgates') or vanity slug ('williamhgates')",
         examples=["https://www.linkedin.com/in/williamhgates", "williamhgates"],
+    )
+    li_at: Optional[str] = Field(
+        default=None,
+        description="Optional client-supplied LinkedIn li_at cookie (overrides server backend credentials).",
+    )
+    jsessionid: Optional[str] = Field(
+        default=None,
+        description="Optional client-supplied LinkedIn JSESSIONID cookie (overrides server backend credentials).",
     )
 
     @field_validator("url")
@@ -79,4 +88,3 @@ def extract_vanity_name(url_or_slug: str) -> str:
         raise ValueError(f"Could not extract a valid LinkedIn profile username from '{url_or_slug}'")
 
     return slug
-

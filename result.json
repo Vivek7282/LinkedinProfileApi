@@ -1,0 +1,291 @@
+{
+    "success": true,
+    "status_code": 200,
+    "message": "Successfully extracted profile for 'vivek7282'.",
+    "timestamp": "2026-08-29T07:55:44.347922+00:00",
+    "data": {
+        "vanity_name": "vivek7282",
+        "profile_url": "https://www.linkedin.com/in/vivek7282",
+        "entity_urn": "urn:li:fsd_profile:ACoAADLalfcB4QBIR9uW8V1qPrEjeyerEW3hZcY",
+        "first_name": "Vivek",
+        "last_name": "Kumar",
+        "full_name": "Vivek Kumar",
+        "headline": "Immediate Joiner | Backend Engineer | Generative AI | Cloud-Native Systems | MNNIT CSE(2k24)",
+        "about": "As a Member of Technical Staff-01 at Oracle, I work on developing scalable Generative AI systems that empower enterprise users to interact with knowledge bases using natural language. My contributions include designing data ingestion pipelines, enhancing retrieval accuracy in RAG systems, and improving platform usability across Oracle Cloud Infrastructure regions.  A graduate of Motilal Nehru National Institute Of Technology in Computer Science, I bring expertise in Oracle Cloud, web development, and team leadership. Passionate about technology's impact, I previously led Anokhi Pehel, a platform combining digital education and community engagement to support underprivileged students.",
+        "industry_name": null,
+        "location": {
+            "location_name": null,
+            "geo_country_name": null,
+            "geo_country_urn": null,
+            "geo_location_urn": null,
+            "postal_code": null
+        },
+        "birth_date": null,
+        "profile_picture": null,
+        "background_cover_picture": null,
+        "experience": [
+            {
+                "company_name": "Culrav-Avishkar",
+                "company_urn": null,
+                "company_logo_url": null,
+                "title": "Web Team Lead",
+                "location_name": "MNNIT Allahabad",
+                "employment_type": null,
+                "date_range": {
+                    "start_month": 2,
+                    "start_year": 2024,
+                    "end_month": 3,
+                    "end_year": 2024,
+                    "start_date_formatted": "Feb 2024",
+                    "end_date_formatted": "Mar 2024"
+                },
+                "is_current": false,
+                "description": null
+            },
+            {
+                "company_name": "Oracle",
+                "company_urn": "urn:li:fsd_company:1028",
+                "company_logo_url": null,
+                "title": "Member of Technical Staff -01",
+                "location_name": "Bengaluru",
+                "employment_type": null,
+                "date_range": {
+                    "start_month": 7,
+                    "start_year": 2024,
+                    "end_month": 4,
+                    "end_year": 2026,
+                    "start_date_formatted": "Jul 2024",
+                    "end_date_formatted": "Apr 2026"
+                },
+                "is_current": false,
+                "description": null
+            },
+            {
+                "company_name": "Anokhi Pehel",
+                "company_urn": "urn:li:fsd_company:70086045",
+                "company_logo_url": null,
+                "title": "Web Team Lead",
+                "location_name": "MNNIT  Allahabad",
+                "employment_type": null,
+                "date_range": {
+                    "start_month": 1,
+                    "start_year": 2023,
+                    "end_month": 7,
+                    "end_year": 2024,
+                    "start_date_formatted": "Jan 2023",
+                    "end_date_formatted": "Jul 2024"
+                },
+                "is_current": false,
+                "description": null
+            },
+            {
+                "company_name": "Oracle",
+                "company_urn": "urn:li:fsd_company:1028",
+                "company_logo_url": null,
+                "title": "Software Intern",
+                "location_name": "Bengaluru, Karnataka, India",
+                "employment_type": null,
+                "date_range": {
+                    "start_month": 5,
+                    "start_year": 2023,
+                    "end_month": 7,
+                    "end_year": 2023,
+                    "start_date_formatted": "May 2023",
+                    "end_date_formatted": "Jul 2023"
+                },
+                "is_current": false,
+                "description": "Worked with monitoring service team to enhance observability of the applications."
+            },
+            {
+                "company_name": "Oracle",
+                "company_urn": "urn:li:fsd_company:1028",
+                "company_logo_url": null,
+                "title": null,
+                "location_name": null,
+                "employment_type": null,
+                "date_range": {
+                    "start_month": 7,
+                    "start_year": 2024,
+                    "end_month": 4,
+                    "end_year": 2026,
+                    "start_date_formatted": "Jul 2024",
+                    "end_date_formatted": "Apr 2026"
+                },
+                "is_current": false,
+                "description": null
+            },
+            {
+                "company_name": "Anokhi Pehel",
+                "company_urn": "urn:li:fsd_company:70086045",
+                "company_logo_url": null,
+                "title": null,
+                "location_name": null,
+                "employment_type": null,
+                "date_range": {
+                    "start_month": 1,
+                    "start_year": 2023,
+                    "end_month": 7,
+                    "end_year": 2024,
+                    "start_date_formatted": "Jan 2023",
+                    "end_date_formatted": "Jul 2024"
+                },
+                "is_current": false,
+                "description": null
+            },
+            {
+                "company_name": "Oracle",
+                "company_urn": "urn:li:fsd_company:1028",
+                "company_logo_url": null,
+                "title": null,
+                "location_name": null,
+                "employment_type": null,
+                "date_range": {
+                    "start_month": 5,
+                    "start_year": 2023,
+                    "end_month": 7,
+                    "end_year": 2023,
+                    "start_date_formatted": "May 2023",
+                    "end_date_formatted": "Jul 2023"
+                },
+                "is_current": false,
+                "description": null
+            },
+            {
+                "company_name": "Culrav-Avishkar",
+                "company_urn": null,
+                "company_logo_url": null,
+                "title": null,
+                "location_name": null,
+                "employment_type": null,
+                "date_range": {
+                    "start_month": 2,
+                    "start_year": 2024,
+                    "end_month": 3,
+                    "end_year": 2024,
+                    "start_date_formatted": "Feb 2024",
+                    "end_date_formatted": "Mar 2024"
+                },
+                "is_current": false,
+                "description": null
+            }
+        ],
+        "education": [
+            {
+                "school_name": "Motilal Nehru National Institute Of Technology",
+                "school_urn": "urn:li:fsd_school:20003",
+                "school_logo_url": null,
+                "degree_name": "Bachelor of Technology - BTech",
+                "field_of_study": "Computer Science",
+                "grade": null,
+                "date_range": {
+                    "start_month": 10,
+                    "start_year": 2020,
+                    "end_month": 6,
+                    "end_year": 2024,
+                    "start_date_formatted": "Oct 2020",
+                    "end_date_formatted": "Jun 2024"
+                },
+                "activities": null,
+                "description": null
+            }
+        ],
+        "skills": [
+            {
+                "name": "Pipelines",
+                "endorsements_count": 0
+            },
+            {
+                "name": "Analytical Skills",
+                "endorsements_count": 0
+            },
+            {
+                "name": "Oracle Cloud",
+                "endorsements_count": 0
+            },
+            {
+                "name": "Web Development",
+                "endorsements_count": 0
+            },
+            {
+                "name": "Generative AI",
+                "endorsements_count": 0
+            },
+            {
+                "name": "Finance",
+                "endorsements_count": 0
+            },
+            {
+                "name": "Team Leadership",
+                "endorsements_count": 0
+            },
+            {
+                "name": "Engineering",
+                "endorsements_count": 0
+            },
+            {
+                "name": "Problem Solving",
+                "endorsements_count": 0
+            },
+            {
+                "name": "Project Management",
+                "endorsements_count": 0
+            },
+            {
+                "name": "HTML",
+                "endorsements_count": 0
+            }
+        ],
+        "certifications": [
+            {
+                "name": "Java(Basic)",
+                "authority": "HackerRank",
+                "license_number": "E4AF60FE3002",
+                "url": "https://www.hackerrank.com/certificates/e4af60fe3002",
+                "issue_date": null,
+                "expiration_date": null,
+                "display_source": "hackerrank.com"
+            },
+            {
+                "name": "Python(Basic)",
+                "authority": "HackerRank",
+                "license_number": "BF28C089031",
+                "url": "https://www.hackerrank.com/certificates/bf28c0890131",
+                "issue_date": null,
+                "expiration_date": null,
+                "display_source": "hackerrank.com"
+            },
+            {
+                "name": "Certificate of completion: Claude code 101",
+                "authority": "Anthropic",
+                "license_number": "3oybqha46jjq",
+                "url": "https://verify.skilljar.com/c/3oybqha46jjq",
+                "issue_date": null,
+                "expiration_date": null,
+                "display_source": "skilljar.com"
+            },
+            {
+                "name": "Certificate of Completion: Al Fluency Framework & Foundations",
+                "authority": "Anthropic",
+                "license_number": "8aak6kcqo2rm",
+                "url": "https://verify.skilljar.com/c/8aak6kcqo2rm",
+                "issue_date": null,
+                "expiration_date": null,
+                "display_source": "skilljar.com"
+            },
+            {
+                "name": "Certificate of completion: Claude 101",
+                "authority": "Anthropic",
+                "license_number": "frqumzkeowoq",
+                "url": "https://verify.skilljar.com/c/frqumzkeowoq",
+                "issue_date": null,
+                "expiration_date": null,
+                "display_source": "skilljar.com"
+            }
+        ],
+        "languages": [],
+        "volunteer_experience": [],
+        "honors_awards": [],
+        "projects": [],
+        "publications": []
+    }
+}
