@@ -23,7 +23,7 @@ logger = logging.getLogger("linkedin_api.client")
 
 class LinkedInClient:
     """
-    Reverse-engineered LinkedIn Voyager API client.
+    Reverse-engineered LinkedIn Voyager & Dash API client.
     Hits internal LinkedIn endpoints directly via HTTP without browser overhead.
     """
 
@@ -36,8 +36,8 @@ class LinkedInClient:
         proxy_url: Optional[str] = None,
         timeout: Optional[float] = None,
     ):
-        self.li_at = (li_at or settings.LINKEDIN_LI_AT or "").strip()
-        self.jsessionid = (jsessionid or settings.LINKEDIN_JSESSIONID or "").strip()
+        self.li_at = (li_at if li_at is not None else (settings.LINKEDIN_LI_AT or "")).strip()
+        self.jsessionid = (jsessionid if jsessionid is not None else (settings.LINKEDIN_JSESSIONID or "")).strip()
         self.proxy_url = proxy_url or settings.PROXY_URL
         self.timeout = timeout or settings.REQUEST_TIMEOUT_SECONDS
 
@@ -58,7 +58,7 @@ class LinkedInClient:
                 headers=self._headers,
                 timeout=httpx.Timeout(self.timeout, connect=10.0),
                 transport=transport,
-                follow_redirects=True,
+                follow_redirects=False,
                 http2=False,
             )
         return self._client
@@ -110,27 +110,50 @@ class LinkedInClient:
 
         client = await self._get_client()
 
-        # Primary Voyager profileView endpoint
-        endpoint_url = f"{self.VOYAGER_BASE_URL}/identity/profiles/{vanity_name}/profileView"
+        # Primary Dash profiles endpoint
+        dash_url = f"{self.VOYAGER_BASE_URL}/identity/dash/profiles"
+        params = {
+            "q": "memberIdentity",
+            "memberIdentity": vanity_name,
+            "decorationId": "com.linkedin.voyager.dash.deco.identity.profile.FullProfileWithEntities-1",
+        }
 
         last_exception = None
         for attempt in range(1, settings.MAX_RETRIES + 1):
             try:
-                response = await client.get(endpoint_url)
+                response = await client.get(dash_url, params=params)
                 logger.debug(
-                    f"Voyager profileView response [{response.status_code}] for '{vanity_name}' (attempt {attempt})"
+                    f"LinkedIn Dash profiles response [{response.status_code}] for '{vanity_name}' (attempt {attempt})"
                 )
 
                 if response.status_code == 200:
                     raw_data = response.json()
+                    # Check if profile is empty / not found
+                    included = raw_data.get("included", [])
+                    data_obj = raw_data.get("data", {})
+                    if not included and not data_obj.get("entityUrn"):
+                        raise ProfileNotFoundError(vanity_name)
+
                     return parse_linkedin_profile_response(
                         raw_json=raw_data,
                         fallback_vanity_name=vanity_name,
                     )
 
+                # HTTP 302: Session invalidation redirect by LinkedIn
+                if response.status_code == 302:
+                    set_cookie = response.headers.get("set-cookie", "")
+                    if "delete me" in set_cookie or "li_at" in set_cookie:
+                        raise LinkedInAuthError(
+                            "LinkedIn rejected session cookies (li_at / JSESSIONID). "
+                            "Your session is expired or logged out. Please obtain fresh cookies from your browser and update .env."
+                        )
+                    raise LinkedInAuthError(
+                        "LinkedIn redirected the request. Your session credentials may be invalid."
+                    )
+
                 if response.status_code == 404:
-                    # Attempt fallback to dash/profiles endpoint before concluding 404
-                    fallback_profile = await self._try_dash_profile_fallback(client, vanity_name)
+                    # Fallback to query without decorationId
+                    fallback_profile = await self._try_simple_dash_fallback(client, vanity_name)
                     if fallback_profile:
                         return fallback_profile
                     raise ProfileNotFoundError(vanity_name)
@@ -139,7 +162,15 @@ class LinkedInClient:
                     text_lower = response.text.lower()
                     if "checkpoint" in text_lower or "challenge" in text_lower or "captcha" in text_lower:
                         raise LinkedInChallengeError()
+                    if "csrf" in text_lower:
+                        raise LinkedInAuthError(
+                            "LinkedIn CSRF validation failed. Ensure LINKEDIN_JSESSIONID in .env matches the JSESSIONID cookie exactly (e.g. ajax:1234567890)."
+                        )
                     raise LinkedInAuthError()
+
+                if response.status_code == 410:
+                    # Endpoint retired or member gone
+                    raise ProfileNotFoundError(vanity_name)
 
                 if response.status_code == 429:
                     if attempt < settings.MAX_RETRIES:
@@ -153,7 +184,7 @@ class LinkedInClient:
 
                 if response.status_code >= 500:
                     if attempt < settings.MAX_RETRIES:
-                        sleep_time = settings.RETRY_DELAY_SECONDS * (attempt)
+                        sleep_time = settings.RETRY_DELAY_SECONDS * attempt
                         await asyncio.sleep(sleep_time)
                         continue
                     raise LinkedInServerError(
@@ -162,7 +193,7 @@ class LinkedInClient:
                     )
 
                 raise LinkedInServerError(
-                    f"Unexpected response status {response.status_code} from LinkedIn Voyager API.",
+                    f"Unexpected response status {response.status_code} from LinkedIn API.",
                     status_code=response.status_code,
                 )
 
@@ -179,17 +210,16 @@ class LinkedInClient:
             f"Failed to fetch profile after {settings.MAX_RETRIES} attempts. Details: {str(last_exception)}"
         )
 
-    async def _try_dash_profile_fallback(
+    async def _try_simple_dash_fallback(
         self, client: httpx.AsyncClient, vanity_name: str
     ) -> Optional[ProfileData]:
         """
-        Fallback query to Dash profile endpoint if profileView returned 404.
+        Fallback query without decorationId if full decoration failed.
         """
         dash_url = f"{self.VOYAGER_BASE_URL}/identity/dash/profiles"
         params = {
             "q": "memberIdentity",
             "memberIdentity": vanity_name,
-            "decorationId": "com.linkedin.voyager.dash.deco.identity.profile.FullProfileWithEntities-1",
         }
         try:
             response = await client.get(dash_url, params=params)
@@ -201,4 +231,3 @@ class LinkedInClient:
         except Exception as e:
             logger.debug(f"Dash fallback failed for {vanity_name}: {str(e)}")
         return None
-
