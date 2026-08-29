@@ -109,8 +109,8 @@ curl -X POST "https://linkedinprofileapi-jaug.onrender.com/api/v1/profile" \
 ### 3. Bring Your Own Credentials (BYOC via Headers)
 ```bash
 curl -X GET "https://linkedinprofileapi-jaug.onrender.com/api/v1/profile?url=https://www.linkedin.com/in/williamhgates" \
-  -H "X-LinkedIn-Li-At: AQED..." \
-  -H "X-LinkedIn-JSessionId: ajax:1234567890123456789"
+  -H "X-LinkedIn-Li-At: AQEDATLalfcAssUGAAABoEyb2qwAAAGgcKherFYAQ_WqI7MI4DGe8WW1DR24YUTewdV....t" \
+  -H "X-LinkedIn-JSessionId: ajax:86329.."
 ```
 
 ### 4. Python Client Example (`httpx`)
