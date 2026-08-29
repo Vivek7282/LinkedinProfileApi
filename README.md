@@ -45,6 +45,23 @@ This API directly interacts with LinkedIn's internal **Voyager & Dash REST API**
 
 ---
 
+## 🛠️ Tech Stack & Tools Used
+
+| Category | Tool / Technology | Description |
+| :--- | :--- | :--- |
+| **Language** | **Python (3.9+)** | Core programming language |
+| **Framework** | **FastAPI** | Modern, high-performance async REST API framework |
+| **ASGI Server** | **Uvicorn** | High-speed production ASGI server |
+| **Async HTTP Client** | **HTTPX** | Non-blocking async HTTP client for Voyager/Dash requests |
+| **Data Validation** | **Pydantic v2** & **pydantic-settings** | Data schemas, serialization, and settings management |
+| **Testing Framework** | **Pytest** & **pytest-asyncio** | Comprehensive unit & integration testing (22/22 passing) |
+| **Containerization** | **Docker** & **Docker Compose** | Multi-stage lightweight container packaging |
+| **Cloud Hosting** | **Render** | Production public hosting with automated HTTPS/SSL |
+| **AI Tool Used** | **Google Antigravity** *(Gemini 3.7 Flash)* | AI pair programming agent for architecture, implementation, and testing |
+| **Target Protocol** | **LinkedIn Voyager & Dash APIs** | Rest.li 2.0 reverse-engineered internal endpoints |
+
+---
+
 ## 🏗️ Architecture & Approach
 
 ```
@@ -109,8 +126,8 @@ curl -X POST "https://linkedinprofileapi-jaug.onrender.com/api/v1/profile" \
 ### 3. Bring Your Own Credentials (BYOC via Headers)
 ```bash
 curl -X GET "https://linkedinprofileapi-jaug.onrender.com/api/v1/profile?url=https://www.linkedin.com/in/williamhgates" \
-  -H "X-LinkedIn-Li-At: AQEDATLalfcAssUGAAABoEyb2qwAAAGgcKherFYAQ_WqI7MI4DGe8WW1DR24YUTewdV....t" \
-  -H "X-LinkedIn-JSessionId: ajax:86329.."
+  -H "X-LinkedIn-Li-At: AQEDATLalfcD-52WAAABoEydyRgAAAGgcKpNGFYAc6hvyvYQjVOfqE_eORPMFTwP_l5kKXRJf1JuEluX6iVs4cwU3usVbs4XbygxZfWmoIGM3QPXBmLitp55ysqU7In4ztVWTrum67iuvGEIV1nAQ7go" \
+  -H "X-LinkedIn-JSessionId: ajax:8632967976424957115"
 ```
 
 ### 4. Python Client Example (`httpx`)
